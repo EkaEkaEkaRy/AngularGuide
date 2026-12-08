@@ -1,0 +1,29 @@
+.guide-router {
+    border: 1px solid blue; 
+    margin: 10px; 
+    padding: 20px; 
+    display: flex; 
+    justify-content: space-between; 
+    align-items: center; 
+    cursor: pointer;
+}
+
+.no-scrollbar {
+  -ms-overflow-style: none; 
+  scrollbar-width: none;   
+}
+
+
+.no-scrollbar::-webkit-scrollbar {
+  display: none;
+}
+
+.grid-items {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+    gap: 8px;
+    align-content: start;
+    overflow-y: auto;
+    height: 100%;
+    box-sizing: border-box;
+}
