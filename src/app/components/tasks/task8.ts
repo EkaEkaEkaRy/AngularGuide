@@ -14,6 +14,4 @@ class User {
   selector: 'app-task8',
   template: ` <app-user name="Y/N"/>`,
 })
-export class Task8 {
-    name = input<string>();
-}
+export class Task8 {}

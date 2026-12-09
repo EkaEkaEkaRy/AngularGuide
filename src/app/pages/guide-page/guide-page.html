@@ -1,14 +1,14 @@
 <div style="height: 100vh; display: flex; flex-direction: column; overflow: hidden; box-sizing: border-box; padding: 20px;">
-    <h1 class="header">{{item().title}} </h1>
+    <h1 class="header">{{item.title}} </h1>
     <div class="main-components">
         <div class="no-scrollbar" style="flex: 1; min-width: 0; padding: 40px; overflow-y: auto;">
-            <p class="doc-text">{{item().describtion}}</p>
+            <p class="doc-text">{{item.describtion}}</p>
         </div>
         
         <div style="border: 1px solid blue; flex: 1; min-width: 0; min-height: 0; display: flex; flex-direction: column;">
             <div class="code-wrapper">
                 <div class="tabs-header">
-                    @for (file of item().exampleTask; track file.id) {
+                    @for (file of item.exampleTask; track file.id) {
                         <button 
                         class="tab-btn" 
                         [class.active]="activeTabIndex() === $index"
@@ -32,7 +32,7 @@
 
                 
             <div class="no-scrollbar" style="margin: 10px; flex: 1; min-height: 0; overflow-y: auto;">
-                <ng-container *ngComponentOutlet="item().htmlTask" />
+                <ng-container *ngComponentOutlet="item.htmlTask" />
             </div>
                 
         </div>

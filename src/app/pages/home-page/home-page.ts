@@ -1,5 +1,5 @@
-import { Component } from '@angular/core';
-import { guides } from '../../data/guides';
+import { Component, inject } from '@angular/core';
+import { GuideService } from '../../services/guideService';
 import { RouterLink } from '@angular/router';
 
 @Component({
@@ -9,5 +9,6 @@ import { RouterLink } from '@angular/router';
   templateUrl: './home-page.html',
 })
 export class HomePage {
-  app_guides = guides
+  guideService = inject(GuideService);
+  guides = this.guideService.getGuides();
 }

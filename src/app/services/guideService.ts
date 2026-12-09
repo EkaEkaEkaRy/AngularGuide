@@ -1,8 +1,15 @@
+import { computed, Service, Signal } from '@angular/core';
 import { Task0 } from '../components/tasks/task0';
 import { Task1 } from '../components/tasks/task1';
 import { Task10 } from '../components/tasks/task10';
 import { Task11 } from '../components/tasks/task11';
 import { Task12 } from '../components/tasks/task12';
+import { Task13 } from '../components/tasks/task13';
+import { Task14 } from '../components/tasks/task14';
+import { Task15 } from '../components/tasks/task15';
+import { Task16 } from '../components/tasks/task16';
+import { Task17 } from '../components/tasks/task17';
+import { Task18 } from '../components/tasks/task18';
 import { Task2 } from '../components/tasks/task2';
 import { Task3 } from '../components/tasks/task3';
 import { Task4 } from '../components/tasks/task4';
@@ -13,7 +20,9 @@ import { Task8 } from '../components/tasks/task8';
 import { Task9 } from '../components/tasks/task9';
 import {Guide} from '../models/guide'
 
-export const guides: Guide[] = [
+@Service()
+export class GuideService {
+  guides: Guide[] = [
     {
         id: 0,
         title: 'Анатомия компонента',
@@ -170,24 +179,26 @@ export class App {
             id: 0,
             fileName: 'app.ts',
             content: `
-import { Component } from '@angular/core';
+import { Component } from "@angular/core";
 
 @Component({
   selector: 'app-root',
   template: \`
-  @for (user of users; track user.id) {
-    <p>{{user.id}}. {{ user.name }}</p>
+  @switch (userRole) {
+    @case ('admin') {
+      <span>Панель администратора</span>
+    }
+    @case ('editor') {
+      <span>Режим редактирования</span>
+    }
+    @default {
+      <span>Режим просмотра</span>
+    }
   }
   \`,
 })
 export class App {
-    users = [
-        {id: 0, name: 'Sarah'},
-        {id: 1, name: 'Amy'},
-        {id: 2, name: 'Rachel'},
-        {id: 3, name: 'Jessica'},
-        {id: 4, name: 'Poornima'},
-    ];
+  userRole = 'admin';
 }
 `
           }
@@ -209,6 +220,7 @@ import { Component } from '@angular/core';
 @Component({
   imports: [],
   selector: 'app-root',
+  // Квадратные скобки [src] связывают свойство тега <img> с переменной imageURL из класса
   template: \` <img alt="photo" [src]="imageURL" /> \`,
 })
 export class App {
@@ -234,6 +246,7 @@ import { Component } from '@angular/core';
 @Component({
   imports: [],
   selector: 'app-root',
+  // Круглые скобки (mouseenter) и (mouseleave) подписываются на события наведения курсора
   template: \`
     <section (mouseenter)="showSecretMessage()" (mouseleave)="hideSecretMessage()">
       There's a secret message for you, hover to reveal 👀
@@ -273,11 +286,10 @@ import {User} from './user';
 @Component({
   imports: [User],
   selector: 'app-root',
+  // Передаём значение во входной параметр name дочернего компонента через атрибут
   template: \` <app-user name="Y/N"/>\`,
 })
-export class App {
-    name = input<string>();
-}
+export class App {}
 `
           },
           {
@@ -291,7 +303,8 @@ import { Component, input } from '@angular/core';
   selector: 'app-user',
   template: \` <p>The user's name is {{name()}}</p> \`,
 })
-class User {
+export class User {
+    // Объявляем входной параметр (input), который будет принимать строку от родителя
     name = input<string>();
 }`
           }
@@ -309,7 +322,7 @@ class User {
             fileName: 'app.ts',
             content: `
 import { Component } from '@angular/core';
-import {User} from './user';
+import {Child} from './child';
 
 @Component({
   imports: [Child],
@@ -323,8 +336,9 @@ import {User} from './user';
   \`,
 })
 export class App {
-    items = new Array();
+  items = new Array();
 
+  // Метод принимает данные из события дочернего компонента и добавляет их в массив
   addItem(item: string) {
     this.items.push(item);
   }
@@ -333,7 +347,7 @@ export class App {
           },
           {
             id: 1,
-            fileName: 'user.ts',
+            fileName: 'child.ts',
             content: `
 import { Component, output } from '@angular/core';
 
@@ -347,10 +361,12 @@ import { Component, output } from '@angular/core';
   \`,
   template: \` <button class="btn" (click)="addItem()">Add Item</button> \`,
 })
-class Child {
+export class Child {
+    // Создаём канал связи (выходное событие) для отправки строк родительскому компоненту
     addItemEvent = output<string>();
 
     addItem() {
+      // Запускаем событие с помощью emit() и передаём данные ('🐢') родителю
       this.addItemEvent.emit('🐢');
     }
 }`
@@ -378,11 +394,14 @@ import {Comments} from './comments';
     <div>
       <h1>How I feel about Angular</h1>
       <article></article>
+      <!-- @defer откладывает загрузку компонента; триггер (on viewport) запустит её, когда блок попадёт на экран -->
       @defer (on viewport) {
         <comments />
       } @placeholder {
+       <!-- Отображается сразу до начала загрузки отложенного контента -->
         <p>Future comments</p>
       } @loading (minimum 2s) {
+        <!-- Показывается во время загрузки -->
         <p>Loading comments...</p>
       }
     </div>
@@ -476,13 +495,17 @@ import {Routes} from '@angular/router';
 import {Home} from './home';
 import {User} from './user';
 
+// Массив всех маршрутов приложения, связывающий URL-пути с компонентами
 export const routes: Routes = [
   {
+    // Пустая строка означает корневой адрес сайта ('/')
     path: '',
+    // Автоматически устанавливает заголовок вкладки браузера при переходе на эту страницу
     title: 'App Home Page',
     component: Home,
   },
   {
+    // Путь указывается без начального слеша ('user' соответствует адресу '/user')
     path: 'user',
     component: User,
   },
@@ -499,10 +522,12 @@ import { RouterLink, RouterOutlet} from '@angular/router';
   selector: 'app-root',
   template: \`
     <nav>
+      <!-- routerLink перехватывает клик и меняет страницу без перезагрузки браузера (вместо href) -->
       <a routerLink="/">Home</a>
       |
       <a routerLink="/user">User</a>
     </nav>
+    <!-- Сюда Angular будет динамически подставлять компонент, подходящий под текущий URL -->
     <router-outlet />
   \`,
   imports: [RouterLink, RouterOutlet],
@@ -538,6 +563,337 @@ export class User {
         }
       ],
       htmlTask: Task12
+    },
+
+    {
+      id: 13,
+      title: 'Передача данных при маршрутизации',
+      describtion: '\tПри переходе между страницами часто требуется передать параметры, например, идентификатор выбранного пользователя или настройки фильтрации. В Angular Router для этого есть три основных способа:\n\t\t- Параметры пути (Route Params): часть самого URL (например, `/user/1`). В `app.routes.ts` динамический сегмент обозначается двоеточием (`user/:id`), а передаётся массивом в `[routerLink]="[\'/user\', 1]"`. Отлично подходит для идентификаторов конкретных сущностей.\n\t\t- Query-параметры (Query Params): необязательные параметры после знака вопроса (например, `/user?x=1`). Они не прописываются в `routes`, а передаются через атрибут `[queryParams]="{ x: 1 }"`. Удобны для фильтров, сортировки и поиска.\n\t\t- Состояние навигации (Router State): передача объекта через `[state]="{ secret: \'hidden\' }"`. Данные передаются в памяти браузера и вообще не отображаются в адресной строке URL, однако при обновлении страницы (F5) такое состояние сбрасывается.\n\tПрочитать переданные значения в целевом компоненте можно через сервис `ActivatedRoute` (с помощью `paramMap`, `queryParamMap` и `history.state`) или напрямую через `input()` при включённом `withComponentInputBinding()`.',
+      exampleTask: [
+        {
+          id: 0,
+          fileName: 'app.routes.ts',
+          content: `
+    import { Routes } from '@angular/router';
+    import { Home } from './home';
+    import { User } from './user';
+
+    export const routes: Routes = [
+      {
+        path: '',
+        component: Home,
+      },
+      {
+        // Двоеточие (:id) объявляет динамический параметр прямо в пути маршрута (/user/1, /user/2)
+        // Query-параметры (?x=1) и state здесь указывать не нужно
+        path: 'user/:id',
+        component: User,
+      },
+    ];`.trim()
+        },
+        {
+          id: 1,
+          fileName: 'home.ts',
+          content: `
+    import { Component } from '@angular/core';
+    import { RouterLink } from '@angular/router';
+
+    @Component({
+      selector: 'app-home',
+      imports: [RouterLink],
+      template: \`
+        <h3>Выберите способ перехода:</h3>
+        <ul>
+          <li>
+            <!-- 1. Передача через сегмент пути: сформирует URL /user/1 -->
+            <a [routerLink]="['/user', 1]">User 1 (через URL /user/1)</a>
+          </li>
+          <li>
+            <!-- 2. Передача через queryParams: сформирует URL /user/2?x=10 -->
+            <a [routerLink]="['/user', 2]" [queryParams]="{ x: 10 }">
+              User 2 + Query (?x=10)
+            </a>
+          </li>
+          <li>
+            <!-- 3. Передача через state: URL останется /user/3, но данные передадутся скрыто -->
+            <a [routerLink]="['/user', 3]" [state]="{ role: 'Admin' }">
+              User 3 + скрытый State (без URL)
+            </a>
+          </li>
+        </ul>
+      \`,
+    })
+    export class Home {}`.trim()
+        },
+        {
+          id: 2,
+          fileName: 'user.ts',
+          content: `
+    import { Component, inject } from '@angular/core';
+    import { ActivatedRoute, RouterLink } from '@angular/router';
+
+    @Component({
+      selector: 'app-user',
+      imports: [RouterLink],
+      template: \`
+        <div>
+          <h3>Страница пользователя</h3>
+          <p>ID из пути (/user/:id): <b>{{ userId }}</b></p>
+          <p>Query-параметр (?x=): <b>{{ queryX ?? 'не передан' }}</b></p>
+          <p>Скрытый State (не в URL): <b>{{ hiddenRole ?? 'не передан' }}</b></p>
+          <a routerLink="/">← Назад на Home</a>
+        </div>
+      \`,
+    })
+    export class User {
+      // Внедряем ActivatedRoute для чтения параметров текущего маршрута
+      private route = inject(ActivatedRoute);
+
+      // 1. Читаем параметр :id из пути (/user/1 -> '1')
+      userId = this.route.snapshot.paramMap.get('id');
+
+      // 2. Читаем query-параметр (?x=10 -> '10')
+      queryX = this.route.snapshot.queryParamMap.get('x');
+
+      // 3. Читаем данные, переданные скрыто через [state] (они не видны в адресной строке)
+      hiddenRole = history.state?.role;
+    }`.trim()
+        }
+      ],
+      htmlTask: Task13
+    },
+
+
+    {
+      id: 14,
+      title: 'Формы',
+      describtion: '\tФормы — важная часть многих приложений, поскольку они позволяют получать пользовательский ввод. В Angular существует два типа форм: управляемые шаблоном (template-driven) и реактивные (reactive).\n\tЧтобы использовать в форме возможности Angular, обеспечивающие привязку данных, необходимо импортировать модуль `FormsModule`.\n\tВ `FormsModule` есть директива `ngModel`, которая связывает значение поля ввода со свойством в вашем классе.\n\tИзмените поле ввода, добавив директиву `ngModel` — а именно, используйте синтаксис `[(ngModel)]="favoriteFramework"` для привязки к свойству `favoriteFramework`, как показано в примере.\n\tПосле внесения изменений попробуйте ввести какое-либо значение в поле ввода. Обратите внимание, как оно отображается на экране.\n\tАтрибуты for="framework" у тега <label> и id="framework" у <input> с одинаковым значением явно связывают текстовую подпись с конкретным полем ввода.',
+      exampleTask: [
+        {
+          id: 0,
+          fileName: 'app.ts',
+          content: `
+import {Component} from '@angular/core';
+import {FormsModule} from '@angular/forms';
+
+@Component({
+  selector: 'app-root',
+  template: \`
+    <p>Username: {{ username }}</p>
+    <!-- Значение переменной автоматически обновляется на экране по мере ввода текста -->
+    <p>{{ username }}'s favorite framework: {{ favoriteFramework }}</p>
+    <label for="framework">
+        Favorite Framework:
+        <!-- [(ngModel)] обеспечивает двустороннюю привязку между полем ввода и свойством класса -->
+        <input id="framework" type="text" [(ngModel)]="favoriteFramework" />
+    </label>
+  \`,
+  imports: [FormsModule],
+})
+export class App {
+  username = 'Y/N';
+  // Свойство класса, которое хранит текст, введённый пользователем в поле
+  favoriteFramework = '';
+}`
+        }
+      ],
+      htmlTask: Task14
+    },
+
+    {
+      id: 15,
+      title: 'Получение значений элементов формы',
+      describtion: '\tЧтобы отобразить значение входного параметра в шаблоне, можно воспользоваться синтаксисом интерполяции {{ }} — точно так же, как и для любого другого свойства класса компонента.\n\tЕсли же вам нужно обратиться к значению входного параметра внутри класса компонента, вы можете сделать это, обратившись к соответствующему свойству класса с помощью ключевого слова `this`.',
+      exampleTask: [
+        {
+          id: 0,
+          fileName: 'app.ts',
+          content: `
+import {Component} from '@angular/core';
+import {FormsModule} from '@angular/forms';
+
+@Component({
+  selector: 'app-root',
+  template: \`
+    <!-- Используем интерполяцию {{}}, чтобы вывести значение свойства в шаблоне -->
+    <p>Framework: {{ favoriteFramework }}</p>
+    <label for="framework">
+      Favorite Framework:
+      <input id="framework" type="text" [(ngModel)]="favoriteFramework" />
+    </label>
+    <button (click)="showFramework()">Show Framework</button>
+  \`,
+  imports: [FormsModule],
+})
+export class App {
+  favoriteFramework = '';
+
+  showFramework() {
+    // Внутри методов класса обращаемся к свойствам компонента через ключевое слово this
+    alert(this.favoriteFramework);
+  }
+}
+`
+        }
+      ],
+      htmlTask: Task15
+    },
+
+    {
+      id: 16,
+      title: 'Реактивные формы (Reactive Forms)',
+      describtion: '\tЕсли вы хотите управлять формами программно, а не полагаться исключительно на шаблон, то реактивные формы (reactive forms) — это то, что вам нужно.\n\tВ файле `app.ts` импортируйте `ReactiveFormsModule` из `@angular/forms` и добавьте его в массив `imports` компонента.\n\tВ реактивных формах для представления элементов управления (например, полей ввода) используется класс `FormControl`. Angular также предоставляет класс `FormGroup`, который позволяет объединять элементы управления в единый объект, что значительно упрощает работу с объемными формами.\n\tКаждый объект `FormGroup` должен быть привязан к форме с помощью директивы `[formGroup]`.\n\tКроме того, каждый `FormControl` можно привязать к соответствующему свойству с помощью директивы `formControlName`.\n\tЧтобы получить доступ к данным из `FormGroup`, достаточно обратиться к свойству `value` этого объекта.\n\tТеперь, когда у вас есть доступ к значениям формы, самое время обработать событие отправки (submission) с помощью метода, например, `handleSubmit`. В Angular для этой цели предусмотрен специальный обработчик событий — `ngSubmit`.',
+      exampleTask: [
+        {
+          id: 0,
+          fileName: 'app.ts',
+          content: `
+import {Component} from '@angular/core';
+import { FormControl, FormGroup, ReactiveFormsModule } from '@angular/forms';
+
+@Component({
+  selector: 'app-root',
+  template: \`
+    <h2>Profile Form</h2>
+    <!-- [formGroup] связывает тег <form> с группой в классе, а (ngSubmit) перехватывает отправку формы -->
+    <form [formGroup]="profileForm" (ngSubmit)="handleSubmit()">
+        <label>
+            Name
+            <!-- formControlName привязывает <input> к соответствующему FormControl ('name') внутри группы -->
+            <input type="text" formControlName="name" />
+        </label>
+        <label>
+            Email
+            <input type="email" formControlName="email" />
+        </label>
+        <button type="submit">Submit</button>
+    </form>
+  \`,
+  imports: [ReactiveFormsModule],
+})
+export class App {
+    // FormGroup объединяет отдельные поля управления (FormControl) в единый программный объект формы
+    profileForm = new FormGroup({
+        name: new FormControl(''),
+        email: new FormControl(''),
+    });
+
+    // Метод вызывается при отправке формы через событие (ngSubmit)
+    handleSubmit() {
+        alert(
+            // Обращаемся к свойству .value объекта FormGroup, чтобы получать значения полей в реальном времени
+            this.profileForm.value.name + ' | ' + this.profileForm.value.email
+        );
+    }
+}
+`
+        }
+      ],
+      htmlTask: Task16
+    },
+
+    {
+      id: 17,
+      title: 'Валидация форм',
+      describtion: '\tЕще один распространенный сценарий при работе с формами — необходимость проверки (валидации) введенных данных, чтобы убедиться в их корректности.\n\tВ Angular предусмотрен набор инструментов для валидации. Чтобы воспользоваться ими, сначала импортируйте `Validators` из пакета `@angular/forms` в соответствующем компоненте.\n\tДля каждого объекта `FormControl` можно задать валидаторы, которые будут проверять его значения. Например, если вы хотите сделать поле `name` в `profileForm` обязательным для заполнения, используйте `Validators.required`. Для поля `email` в нашей форме Angular необходимо обеспечить, чтобы оно не оставалось пустым и соответствовало формату адреса электронной почты. Этого можно добиться, объединив валидаторы `Validators.required` и `Validators.email` в массив.\n\tЧтобы определить, является ли форма валидной, в классе `FormGroup` предусмотрено свойство `valid`. Его можно использовать для динамической привязки атрибутов.',
+      exampleTask: [
+        {
+          id: 0,
+          fileName: 'app.ts',
+          content: `
+import {Component} from '@angular/core';
+import {FormGroup, FormControl, ReactiveFormsModule, Validators} from '@angular/forms';
+
+@Component({
+  selector: 'app-root',
+  template: \`
+    <form [formGroup]="profileForm" (ngSubmit)="handleSubmit()">
+      <input type="text" formControlName="name" name="name" />
+      <input type="email" formControlName="email" name="email" />
+      <!-- Свойство profileForm.valid возвращает true, только когда все поля прошли проверку;
+           пока форма невалидна (!profileForm.valid), кнопка отправки заблокирована -->
+      <button type="submit" [disabled]="!profileForm.valid">Submit</button>
+    </form>
+  \`,
+  imports: [ReactiveFormsModule],
+})
+export class App {
+    profileForm = new FormGroup({
+        // Передаём Validators.required вторым аргументом, чтобы сделать поле обязательным
+        name: new FormControl('', Validators.required),
+        // Несколько валидаторов объединяем в массив: поле должно быть заполнено и соответствовать формату email
+        email: new FormControl('', [Validators.required, Validators.email]),
+    });
+
+    handleSubmit() {
+        alert(
+            this.profileForm.value.name + ' | ' + this.profileForm.value.email
+        );
+    }
+}`
+        }
+      ],
+      htmlTask: Task17
+    },
+
+    {
+      id: 18,
+      title: 'Создание инъектируемого сервиса',
+      describtion: '\tВнедрение зависимостей (Dependency Injection, DI) в Angular — одна из самых мощных возможностей этого фреймворка. По сути, это механизм, позволяющий Angular предоставлять ресурсы, необходимые вашему приложению во время его выполнения. Зависимостью может быть сервис или любой другой ресурс.\n\tСервисы часто используются для взаимодействия с данными и API. Чтобы сделать сервис пригодным для повторного использования, следует сосредоточить в нем логику и предоставлять к ней доступ в тех частях приложения, где это необходимо.\n\tЧтобы класс мог быть внедрен через систему DI, используйте декоратор `@Service`.\n\tДекоратор `@Service` помечает класс как сервис и сообщает системе DI, что он доступен в любой части вашего приложения. По умолчанию Angular делает сервис доступным во всем приложении, поэтому дополнительная настройка не требуется.\n\tПримечание: По умолчанию `@Service` регистрирует класс в корневом инжекторе (root injector). Если вы хотите настроить предоставление сервиса вручную — например, ограничить его область видимости конкретным маршрутом или компонентом, — установите параметр `autoProvided: false`.',
+      exampleTask: [
+        {
+          id: 0,
+          fileName: 'car.service.ts',
+          content: `
+import {Service} from '@angular/core';
+
+// Декоратор @Service() помечает класс для системы DI
+@Service()
+export class CarService {
+  cars = ['Sunflower GT', 'Flexus Sport', 'Sprout Mach One'];
+
+  getCars(): string[] {
+    return this.cars;
+  }
+
+  getCar(id: number) {
+    return this.cars[id];
+  }
+}`
+        },
+        {
+          id: 1,
+          fileName: 'app.ts',
+          content: `
+import {Component, inject} from '@angular/core';
+import {CarService} from './car.service';
+
+@Component({
+  selector: 'app-root',
+  // Вызываем метод внедрённого сервиса прямо в шаблоне;
+  template: \`<p> {{ carService.getCars().join(', ') }} </p>\`,
+})
+export class App {
+  // Функция inject() запрашивает готовый экземпляр CarService у системы DI Angular
+  carService = inject(CarService);
+}`
+        }
+      ],
+      htmlTask: Task18
     }
 
-];
+  ];
+
+  getGuides(): Guide[] {
+    return this.guides;
+  }
+
+  getGuide(id: number): Guide {
+      const item : Signal<Guide> = computed(() => 
+      this.guides.find(guide => guide.id === Number(id))!
+    );
+    return item();
+  }
+
+}
+

@@ -1,6 +1,6 @@
 <div style="height: 100vh; display: flex; flex-direction: column; overflow: hidden; box-sizing: border-box; padding: 20px;">
     <div class="no-scrollbar grid-items">
-        @for (item of app_guides; track item.id) {
+        @for (item of guides; track item.id) {
             <div routerLink="/guide" [queryParams]="{ id: item.id }" class="guide-router">
                 <span style="margin: 10px;">{{ item.title }}</span>
                 <span style="margin: 10px; font-size: 20px;">>>></span>

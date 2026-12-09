@@ -1,6 +1,5 @@
 import { Component, computed, inject, input, signal, Signal } from '@angular/core';
-import { guides } from '../../data/guides';
-import { Guide } from '../../models/guide';
+import { GuideService } from '../../services/guideService';
 import { NgComponentOutlet } from '@angular/common';
 import { Highlight } from 'ngx-highlightjs';
 import { ActivatedRoute } from '@angular/router';
@@ -16,15 +15,14 @@ export class GuidePage {
 
   id = this.route.snapshot.queryParamMap.get('id');
 
-  item : Signal<Guide> = computed(() => 
-    guides.find(guide => guide.id === Number(this.id))!
-  );
+  guideService = inject(GuideService)
+  item = this.guideService.getGuide(Number(this.id))
 
   activeTabIndex = signal(0);
 
   // Автоматически получаем текущий выбранный объект codeFile
   currentFile = computed(() => {
-    const files = this.item().exampleTask;
+    const files = this.item.exampleTask;
     return files[this.activeTabIndex()] ?? files[0];
   });
 
