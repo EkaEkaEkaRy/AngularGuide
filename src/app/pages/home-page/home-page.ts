@@ -10,5 +10,6 @@ import { RouterLink } from '@angular/router';
 })
 export class HomePage {
   guideService = inject(GuideService);
+  categories = this.guideService.getCategories();
   guides = this.guideService.getGuides();
 }

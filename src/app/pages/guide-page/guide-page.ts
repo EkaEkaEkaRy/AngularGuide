@@ -17,6 +17,7 @@ export class GuidePage {
 
   guideService = inject(GuideService)
   item = this.guideService.getGuide(Number(this.id))
+  category = this.guideService.getCategory(this.item.categoryId)
 
   activeTabIndex = signal(0);
 

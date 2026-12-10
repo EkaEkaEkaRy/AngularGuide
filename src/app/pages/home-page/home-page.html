@@ -1,10 +1,25 @@
 <div style="height: 100vh; display: flex; flex-direction: column; overflow: hidden; box-sizing: border-box; padding: 20px;">
-    <div class="no-scrollbar grid-items">
-        @for (item of guides; track item.id) {
-            <div routerLink="/guide" [queryParams]="{ id: item.id }" class="guide-router">
-                <span style="margin: 10px;">{{ item.title }}</span>
-                <span style="margin: 10px; font-size: 20px;">>>></span>
-            </div>
+    <div class="no-scrollbar scroll-container">
+        @for (category of categories; track category.id) {
+            <div class="category-section">
+                <h2 class="vertical-title" [style.background-color]="category.color">
+                    {{ category.title }}
+                </h2>
+
+                <div class="grid-items" style="flex: 1;">
+                    @for (guide of guides; track guide.id) {
+                    @if (category.id == guide.categoryId) {
+                        <div routerLink="/guide" [queryParams]="{ id: guide.id }" class="guide-router" [style.border-color]="category.color">
+                        <span style="margin: 10px;">{{ guide.title }}</span>
+                        <span style="margin: 10px; font-size: 20px;">>>></span>
+                        </div>
+                    }
+                    }
+                </div>
+                </div>
+
+            
         }
+        
     </div>
 </div>

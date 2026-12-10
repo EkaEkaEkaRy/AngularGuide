@@ -1,5 +1,5 @@
-<div style="height: 100vh; display: flex; flex-direction: column; overflow: hidden; box-sizing: border-box; padding: 20px;">
-    <h1 class="header">{{item.title}} </h1>
+<div style="height: 100vh; display: flex; flex-direction: column; overflow: hidden; box-sizing: border-box;">
+    <h1 class="header" [style.background-color]="category.color">{{item.title}} </h1>
     <div class="main-components">
         <div class="no-scrollbar" style="flex: 1; min-width: 0; padding: 40px; overflow-y: auto;">
             <p class="doc-text">{{item.describtion}}</p>

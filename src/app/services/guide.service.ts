@@ -1037,6 +1037,17 @@ export class App {
 
   ];
 
+  getCategories(): Category[] {
+    return this.categories;
+  }
+
+  getCategory(id: number): Category {
+    const item : Signal<Category> = computed(() => 
+      this.categories.find(category => category.id === Number(id))!
+    );
+    return item();
+  }
+
   getGuides(): Guide[] {
     return this.guides;
   }
