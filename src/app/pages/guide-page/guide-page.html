@@ -2,7 +2,21 @@
     <h1 class="header" [style.background-color]="category.color">{{item.title}} </h1>
     <div class="main-components">
         <div class="no-scrollbar" style="flex: 1; min-width: 0; padding: 40px; overflow-y: auto;">
-            <p class="doc-text">{{item.describtion}}</p>
+            @for (paragraph of item.describtion; track paragraph.id) {
+                @switch (paragraph.type) {
+                    @case ("p") {
+                        <p class="doc-text doc-paragraph" [innerHTML]="paragraph.text | linkify"></p>
+                    }
+                    @case ("li") {
+                        <ul class="doc-text doc-list">
+                            <li class="doc-text">{{paragraph.text}}</li>
+                        </ul>
+                    }
+                    @default {
+                        <p class="doc-text">{{paragraph.text}}</p>
+                    }
+                }
+            }
         </div>
         
         <div style="border: 1px solid blue; flex: 1; min-width: 0; min-height: 0; display: flex; flex-direction: column;">

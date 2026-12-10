@@ -26,13 +26,12 @@
   flex-direction: column;
 }
 
-/* Панель вкладок */
 .tabs-header {
   display: flex;
-  background-color: #202020; /* Чуть светлее основного фона кода */
+  background-color: #202020; 
   border-bottom: 1px solid #333333;
-  flex-shrink: 0; /* Запрещаем сжиматься при прокрутке кода */
-  overflow-x: auto; /* Если вкладок станет много, они прокрутятся */
+  flex-shrink: 0;
+  overflow-x: auto; 
 }
 
 .tab-btn {
@@ -121,8 +120,63 @@
   line-height: 1.65;
   color: #24292f;
   text-align: justify;
-  white-space: pre-wrap;
 }
+
+.doc-paragraph {
+  margin: 20px 0 20px 0;
+  text-indent: 28px;
+}
+
+.doc-paragraph:first-child {
+  margin-top: 0;
+}
+
+.doc-paragraph:last-child {
+  margin-bottom: 0;
+}
+
+.doc-list {
+  margin: 0;
+  padding-left: 44px;
+}
+
+.doc-list li {
+  margin-bottom: 0;
+  padding-left: 6px;
+}
+
+.doc-list li::marker {
+  color: #6366f1; 
+}
+
+.doc-link {
+  color: #4f46e5;
+  font-weight: 500;
+  text-decoration: none;
+  border-bottom: 1px solid rgba(79, 70, 229, 0.35);
+  transition: color 0.2s, border-color 0.2s;
+  cursor: pointer;
+}
+
+.doc-link:hover {
+  color: #3730a3;
+  border-bottom-color: #3730a3;
+}
+
+::ng-deep .doc-link {
+  color: #4f46e5;
+  font-weight: 500;
+  text-decoration: none;
+  border-bottom: 1px solid rgba(79, 70, 229, 0.35);
+  word-break: break-all;
+  transition: color 0.2s, border-color 0.2s;
+}
+
+::ng-deep .doc-link:hover {
+  color: #3730a3;
+  border-bottom-color: #3730a3;
+}
+
 
 .no-scrollbar {
   -ms-overflow-style: none; 

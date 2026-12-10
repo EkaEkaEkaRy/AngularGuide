@@ -3,9 +3,10 @@ import { GuideService } from '../../services/guide.service';
 import { NgComponentOutlet } from '@angular/common';
 import { Highlight } from 'ngx-highlightjs';
 import { ActivatedRoute } from '@angular/router';
+import { LinkifyPipe } from '../../pipes/linkify.pipe';
 
 @Component({
-  imports: [Highlight, NgComponentOutlet],
+  imports: [Highlight, NgComponentOutlet, LinkifyPipe],
   selector: 'app-guide-page',
   styleUrl: './guide-page.css',
   templateUrl: './guide-page.html',
