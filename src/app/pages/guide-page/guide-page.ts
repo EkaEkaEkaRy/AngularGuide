@@ -1,5 +1,5 @@
 import { Component, computed, inject, input, signal, Signal } from '@angular/core';
-import { GuideService } from '../../services/guideService';
+import { GuideService } from '../../services/guide.service';
 import { NgComponentOutlet } from '@angular/common';
 import { Highlight } from 'ngx-highlightjs';
 import { ActivatedRoute } from '@angular/router';

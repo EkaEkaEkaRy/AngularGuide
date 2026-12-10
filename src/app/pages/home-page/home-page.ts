@@ -1,5 +1,5 @@
 import { Component, inject } from '@angular/core';
-import { GuideService } from '../../services/guideService';
+import { GuideService } from '../../services/guide.service';
 import { RouterLink } from '@angular/router';
 
 @Component({

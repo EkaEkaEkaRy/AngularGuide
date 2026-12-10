@@ -16,8 +16,9 @@ export class CarService {
 
 @Component({
   selector: 'app-task18',
-  template: `<p> {{ carService.getCars().join(', ') }} </p>`,
+  template: `<p>Car Listing: {{ display }}</p>`,
 })
 export class Task18 {
   carService = inject(CarService);
+  display = this.carService.getCars().join(' ⭐️ ');
 }
