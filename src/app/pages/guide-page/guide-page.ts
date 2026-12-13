@@ -4,9 +4,11 @@ import { NgComponentOutlet } from '@angular/common';
 import { Highlight } from 'ngx-highlightjs';
 import { ActivatedRoute } from '@angular/router';
 import { LinkifyPipe } from '../../pipes/linkify.pipe';
+import { SafeHtmlPipe } from '../../pipes/safe-html.pipe';
+import { ParseImgPipe } from '../../pipes/parse-img.pipe';
 
 @Component({
-  imports: [Highlight, NgComponentOutlet, LinkifyPipe],
+  imports: [Highlight, NgComponentOutlet, LinkifyPipe, SafeHtmlPipe, ParseImgPipe],
   selector: 'app-guide-page',
   styleUrl: './guide-page.css',
   templateUrl: './guide-page.html',

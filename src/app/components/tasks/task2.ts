@@ -2,7 +2,9 @@ import { Component } from "@angular/core";
 
 @Component({
   selector: 'app-user',
-  template: ` Username: {{ username }} `,
+  template: ` 
+  <ng-content></ng-content>
+  Username: {{ username }} `,
 })
 export class User {
   username = 'Y/N';
@@ -10,7 +12,10 @@ export class User {
 
 @Component({
   selector: 'app-task2',
-  template: ` <section><app-user /></section> `,
+  // Всё, что написано внутри тега <app-user>,
+  // будет спроецировано на место <ng-content> в дочернем компоненте
+  template: ` <app-user><h2>Welcome!</h2></app-user> 
+  `,
   imports: [User],
 })
 export class Task2 {}

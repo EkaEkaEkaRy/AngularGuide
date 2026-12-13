@@ -8,5 +8,5 @@ export interface Guide {
     title: string;
     describtion: Descbtion[];
     exampleTask: codeFile[];
-    htmlTask: Type<any>;
+    htmlTask: Type<any> | null;
 }

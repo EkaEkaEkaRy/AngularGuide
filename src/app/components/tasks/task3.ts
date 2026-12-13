@@ -2,7 +2,15 @@ import { Component } from "@angular/core";
 
 @Component({
   selector: 'app-task3',
-  template: `@if (isServerRunning) {
+  template: `
+  <label>
+      <input 
+        type="checkbox" 
+        [checked]="isServerRunning" 
+        (change)="isServerRunning = !isServerRunning" />
+  </label>
+
+  @if (isServerRunning) {
     <span>Yes, the server is running</span>
   } @else {
     <span>No, the server is not running</span>

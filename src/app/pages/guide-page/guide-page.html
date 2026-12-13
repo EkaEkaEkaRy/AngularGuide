@@ -9,15 +9,30 @@
                     }
                     @case ("li") {
                         <ul class="doc-text doc-list">
-                            <li class="doc-text">{{paragraph.text}}</li>
+                            <li class="doc-text" [innerHTML]="paragraph.text"></li>
                         </ul>
                     }
+                    @case ("code") {
+                        <pre class="syntax-box">{{ paragraph.text }}</pre>
+                    }
+                    @case ("table") {
+                        <div [innerHTML]="paragraph.text | safeHtml"></div>
+                    }
+                    @case ('img') {
+                        @let imgData = paragraph.text | parseImg;
+                        <figure class="doc-figure">
+                            <figcaption class="doc-caption">{{ imgData[0] }}</figcaption>
+                            <img [src]="imgData[1]" [alt]="imgData[0]" class="doc-image" />
+                        </figure>
+                    }
                     @default {
-                        <p class="doc-text">{{paragraph.text}}</p>
+                        <p class="doc-text" [innerHTML]="paragraph.text  | linkify"></p>
                     }
                 }
             }
         </div>
+
+        @if (item.exampleTask.length != 0 && item.htmlTask != null) {
         
         <div style="border: 1px solid blue; flex: 1; min-width: 0; min-height: 0; display: flex; flex-direction: column;">
             <div class="code-wrapper">
@@ -49,7 +64,7 @@
                 <ng-container *ngComponentOutlet="item.htmlTask" />
             </div>
                 
-        </div>
+        </div>}
         
         
     </div>
